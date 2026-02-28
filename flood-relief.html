@@ -1,0 +1,1588 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TABA Foundation - Disaster Management</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        :root {
+            --primary-color: #1a5f7a;
+            --secondary-color: #57a6c1;
+            --accent-color: #ff7e30;
+            --light-color: #f8f9fa;
+            --dark-color: #2c3e50;
+            --text-color: #333;
+            --text-light: #777;
+            --shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            --transition: all 0.3s ease;
+        }
+
+        body {
+            background-color: #f5f7fa;
+            color: var(--text-color);
+            line-height: 1.6;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header Styles */
+        header {
+            background-color: white;
+            box-shadow: var(--shadow);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo-icon {
+            color: var(--primary-color);
+            font-size: 28px;
+        }
+
+        .logo-text {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--primary-color);
+        }
+
+        .logo-text span {
+            color: var(--accent-color);
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 30px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--dark-color);
+            font-weight: 600;
+            font-size: 16px;
+            transition: var(--transition);
+            position: relative;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary-color);
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: var(--primary-color);
+            transition: var(--transition);
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 24px;
+            color: var(--primary-color);
+            cursor: pointer;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(26, 95, 122, 0.8), rgba(26, 95, 122, 0.9)), url('https://images.unsplash.com/photo-1589652043056-ba1a2c4830a5?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            padding: 100px 0;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 48px;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        .hero p {
+            font-size: 20px;
+            max-width: 800px;
+            margin: 0 auto 30px;
+            opacity: 0.9;
+        }
+
+        .cta-button {
+            display: inline-block;
+            background-color: var(--accent-color);
+            color: white;
+            padding: 15px 40px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 18px;
+            transition: var(--transition);
+            border: 2px solid var(--accent-color);
+        }
+
+        .cta-button:hover {
+            background-color: transparent;
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        /* Projects Section */
+        .section-title {
+            text-align: center;
+            margin: 60px 0 40px;
+            color: var(--primary-color);
+        }
+
+        .section-title h2 {
+            font-size: 36px;
+            margin-bottom: 10px;
+            position: relative;
+            display: inline-block;
+        }
+
+        .section-title h2::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 3px;
+            background-color: var(--accent-color);
+        }
+
+        .section-title p {
+            color: var(--text-light);
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .projects-filter {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-bottom: 40px;
+        }
+
+        .filter-btn {
+            padding: 10px 25px;
+            background-color: white;
+            border: 2px solid #ddd;
+            border-radius: 50px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .filter-btn.active, .filter-btn:hover {
+            background-color: var(--primary-color);
+            color: white;
+            border-color: var(--primary-color);
+        }
+
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 30px;
+            margin-bottom: 60px;
+        }
+
+        .project-card {
+            background-color: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+        }
+
+        .project-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+        }
+
+        .project-img {
+            height: 220px;
+            overflow: hidden;
+        }
+
+        .project-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .project-card:hover .project-img img {
+            transform: scale(1.05);
+        }
+
+        .project-content {
+            padding: 25px;
+        }
+
+        .project-content h3 {
+            font-size: 22px;
+            margin-bottom: 10px;
+            color: var(--dark-color);
+        }
+
+        .project-content p {
+            color: var(--text-light);
+            margin-bottom: 20px;
+            font-size: 15px;
+        }
+
+        .project-meta {
+            display: flex;
+            justify-content: space-between;
+            color: var(--primary-color);
+            font-weight: 600;
+            font-size: 14px;
+            margin-bottom: 20px;
+        }
+
+        .project-link {
+            display: inline-block;
+            color: var(--primary-color);
+            text-decoration: none;
+            font-weight: 600;
+            transition: var(--transition);
+        }
+
+        .project-link:hover {
+            color: var(--accent-color);
+            transform: translateX(5px);
+        }
+
+        .project-link i {
+            margin-left: 5px;
+            transition: var(--transition);
+        }
+
+        .project-link:hover i {
+            transform: translateX(5px);
+        }
+
+        /* About Section */
+        .about {
+            background-color: white;
+            padding: 80px 0;
+        }
+
+        .about-content {
+            display: flex;
+            align-items: center;
+            gap: 50px;
+        }
+
+        .about-text {
+            flex: 1;
+        }
+
+        .about-text h2 {
+            font-size: 36px;
+            color: var(--primary-color);
+            margin-bottom: 20px;
+        }
+
+        .about-text p {
+            margin-bottom: 20px;
+            color: var(--text-light);
+        }
+
+        .about-stats {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 40px;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .stat {
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 42px;
+            font-weight: 700;
+            color: var(--primary-color);
+            line-height: 1;
+        }
+
+        .stat-label {
+            font-size: 16px;
+            color: var(--text-light);
+            margin-top: 5px;
+        }
+
+        .about-image {
+            flex: 1;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+        }
+
+        .about-image img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        /* Services Section */
+        .services {
+            padding: 80px 0;
+            background-color: #f0f8ff;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 30px;
+            margin-top: 50px;
+        }
+
+        .service-card {
+            background-color: white;
+            padding: 40px 30px;
+            border-radius: 10px;
+            box-shadow: var(--shadow);
+            text-align: center;
+            transition: var(--transition);
+        }
+
+        .service-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .service-icon {
+            font-size: 48px;
+            color: var(--primary-color);
+            margin-bottom: 25px;
+        }
+
+        .service-card h3 {
+            font-size: 22px;
+            margin-bottom: 15px;
+            color: var(--dark-color);
+        }
+
+        .service-card p {
+            color: var(--text-light);
+        }
+
+        /* Newsletter Section */
+        .newsletter {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 80px 0;
+            text-align: center;
+        }
+
+        .newsletter h2 {
+            font-size: 36px;
+            margin-bottom: 15px;
+        }
+
+        .newsletter p {
+            max-width: 700px;
+            margin: 0 auto 40px;
+            opacity: 0.9;
+        }
+
+        .newsletter-form {
+            max-width: 600px;
+            margin: 0 auto;
+            display: flex;
+            gap: 15px;
+        }
+
+        .newsletter-input {
+            flex: 1;
+            padding: 18px 25px;
+            border: none;
+            border-radius: 50px;
+            font-size: 16px;
+        }
+
+        .newsletter-btn {
+            background-color: var(--accent-color);
+            color: white;
+            border: none;
+            border-radius: 50px;
+            padding: 0 40px;
+            font-weight: 700;
+            font-size: 16px;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .newsletter-btn:hover {
+            background-color: #ff6a13;
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--dark-color);
+            color: white;
+            padding: 70px 0 30px;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 50px;
+        }
+
+        .footer-column h3 {
+            font-size: 20px;
+            margin-bottom: 25px;
+            position: relative;
+            padding-bottom: 10px;
+        }
+
+        .footer-column h3::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 50px;
+            height: 2px;
+            background-color: var(--accent-color);
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 12px;
+        }
+
+        .footer-links a {
+            color: #bbb;
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .footer-links a:hover {
+            color: var(--accent-color);
+            padding-left: 5px;
+        }
+
+        .contact-info {
+            list-style: none;
+        }
+
+        .contact-info li {
+            margin-bottom: 15px;
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+        }
+
+        .contact-info i {
+            color: var(--accent-color);
+            margin-top: 5px;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .social-links a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            color: white;
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .social-links a:hover {
+            background-color: var(--accent-color);
+            transform: translateY(-3px);
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: #bbb;
+            font-size: 14px;
+        }
+
+        /* Project Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.8);
+            z-index: 2000;
+            overflow-y: auto;
+            padding: 20px;
+        }
+
+        .modal-content {
+            background-color: white;
+            max-width: 900px;
+            margin: 50px auto;
+            border-radius: 10px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background-color: rgba(0, 0, 0, 0.7);
+            color: white;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            cursor: pointer;
+            z-index: 10;
+            transition: var(--transition);
+        }
+
+        .modal-close:hover {
+            background-color: var(--accent-color);
+        }
+
+        .modal-header {
+            height: 300px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .modal-header img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .modal-body {
+            padding: 40px;
+        }
+
+        .modal-body h2 {
+            font-size: 32px;
+            color: var(--primary-color);
+            margin-bottom: 20px;
+        }
+
+        .modal-body h3 {
+            font-size: 24px;
+            color: var(--dark-color);
+            margin: 30px 0 15px;
+        }
+
+        .modal-body p {
+            margin-bottom: 15px;
+            color: var(--text-color);
+        }
+
+        .modal-stats {
+            display: flex;
+            justify-content: space-around;
+            background-color: #f8f9fa;
+            padding: 25px;
+            border-radius: 10px;
+            margin: 30px 0;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .modal-stat {
+            text-align: center;
+        }
+
+        .modal-stat-number {
+            font-size: 36px;
+            font-weight: 700;
+            color: var(--primary-color);
+            line-height: 1;
+        }
+
+        .modal-stat-label {
+            font-size: 14px;
+            color: var(--text-light);
+            margin-top: 5px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* Responsive Styles */
+        @media (max-width: 992px) {
+            .about-content {
+                flex-direction: column;
+            }
+            
+            .about-image {
+                order: -1;
+            }
+            
+            .newsletter-form {
+                flex-direction: column;
+            }
+            
+            .newsletter-input, .newsletter-btn {
+                width: 100%;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                position: fixed;
+                top: 70px;
+                left: 0;
+                background-color: white;
+                width: 100%;
+                flex-direction: column;
+                align-items: center;
+                padding: 20px 0;
+                box-shadow: 0 10px 15px rgba(0, 0, 0, 0.1);
+                transform: translateY(-100%);
+                opacity: 0;
+                transition: var(--transition);
+                z-index: 999;
+            }
+            
+            .nav-links.active {
+                transform: translateY(0);
+                opacity: 1;
+            }
+            
+            .mobile-menu-btn {
+                display: block;
+            }
+            
+            .hero h1 {
+                font-size: 36px;
+            }
+            
+            .hero p {
+                font-size: 18px;
+            }
+            
+            .section-title h2 {
+                font-size: 30px;
+            }
+            
+            .projects-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .modal-body {
+                padding: 25px;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .hero {
+                padding: 70px 0;
+            }
+            
+            .stat-number {
+                font-size: 32px;
+            }
+            
+            .modal-stats {
+                flex-direction: column;
+                align-items: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container header-container">
+            <div class="logo">
+                <div class="logo-icon"><i class="fas fa-hands-helping"></i></div>
+                <div class="logo-text">TABA<span>Foundation</span></div>
+            </div>
+            
+            <button class="mobile-menu-btn" id="mobileMenuBtn">
+                <i class="fas fa-bars"></i>
+            </button>
+            
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#home">Home</a></li>
+                <li><a href="project.html">Projects</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#services">Services</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="container">
+            <h1>Disaster Management & Humanitarian Relief</h1>
+            <p>TABA Foundation coordinates with 126+ national and international organizations to provide effective disaster response, rehabilitation, and capacity building across Pakistan and beyond.</p>
+            <a href="#projects" class="cta-button">Explore Our Projects</a>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects">
+        <div class="container">
+            <div class="section-title">
+                <h2>Our Disaster Management Projects</h2>
+                <p>From emergency relief to long-term rehabilitation, we work on multiple fronts to support communities affected by disasters.</p>
+            </div>
+            
+            <div class="projects-filter" id="projectsFilter">
+                <button class="filter-btn active" data-filter="all">All Projects</button>
+                <button class="filter-btn" data-filter="floods">Floods</button>
+                <button class="filter-btn" data-filter="earthquake">Earthquake</button>
+                <button class="filter-btn" data-filter="relief">Relief Operations</button>
+                <button class="filter-btn" data-filter="campaigns">Campaigns</button>
+            </div>
+            
+            <div class="projects-grid" id="projectsGrid">
+                <!-- Project cards will be dynamically inserted here -->
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="about" id="about">
+        <div class="container">
+            <div class="about-content">
+                <div class="about-text">
+                    <h2>TABA Disaster Management Cluster</h2>
+                    <p>We are a coalition of 126+ national and international organizations including Government Departments, universities, and institutions working together to provide coordinated disaster response and rehabilitation services.</p>
+                    <p>Since our inception, we have launched various projects in Disaster Management, Education, Health, Capacity Building, Industry Academia Linkages and Youth Initiatives to exploit the full potential of all sectors.</p>
+                    
+                    <div class="about-stats">
+                        <div class="stat">
+                            <div class="stat-number">126+</div>
+                            <div class="stat-label">Partner Organizations</div>
+                        </div>
+                        <div class="stat">
+                            <div class="stat-number">1M+</div>
+                            <div class="stat-label">People Assisted</div>
+                        </div>
+                        <div class="stat">
+                            <div class="stat-number">15+</div>
+                            <div class="stat-label">Years of Service</div>
+                        </div>
+                        <div class="stat">
+                            <div class="stat-number">50+</div>
+                            <div class="stat-label">Major Projects</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="about-image">
+                    <img src="https://images.unsplash.com/photo-1583324113626-70df0f4deaab?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="TABA Disaster Relief Team">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section class="services" id="services">
+        <div class="container">
+            <div class="section-title">
+                <h2>Our Core Services</h2>
+                <p>TABA Foundation works across multiple sectors to provide comprehensive support to communities in need.</p>
+            </div>
+            
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-graduation-cap"></i>
+                    </div>
+                    <h3>Education</h3>
+                    <p>Academic partnerships with universities, scholarships, internships, and social innovation labs to build future leaders.</p>
+                </div>
+                
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-house-damage"></i>
+                    </div>
+                    <h3>Disaster Management</h3>
+                    <p>Coordinated response to floods, earthquakes, and other disasters in partnership with armed forces and rescue services.</p>
+                </div>
+                
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <h3>Youth Empowerment</h3>
+                    <p>Youth chapters in universities promoting community service, leadership, and national development.</p>
+                </div>
+                
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-heartbeat"></i>
+                    </div>
+                    <h3>Health Services</h3>
+                    <p>Joint health camps in disaster relief and peace time, bringing all health partners together in organized manner.</p>
+                </div>
+                
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-hands-helping"></i>
+                    </div>
+                    <h3>Social Welfare</h3>
+                    <p>Ration drives, winter campaigns, support for orphanages and old age homes, and environmental sustainability projects.</p>
+                </div>
+                
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-handshake"></i>
+                    </div>
+                    <h3>Collaboration</h3>
+                    <p>Building partnerships with social stakeholders to serve humanity and build capacities across communities.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Newsletter Section -->
+    <section class="newsletter">
+        <div class="container">
+            <h2>Become a Volunteer</h2>
+            <p>Join our family of volunteers and help us save lives. Subscribe to our newsletter to stay updated on our latest initiatives and opportunities to contribute.</p>
+            
+            <form class="newsletter-form" id="newsletterForm">
+                <input type="email" class="newsletter-input" placeholder="Enter your email address" required>
+                <button type="submit" class="newsletter-btn">Subscribe</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="contact">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>Contact Us</h3>
+                    <ul class="contact-info">
+                        <li>
+                            <i class="fas fa-phone"></i>
+                            <div>+92 346 8445989</div>
+                        </li>
+                        <li>
+                            <i class="fas fa-envelope"></i>
+                            <div>tabaoperations@gmail.com</div>
+                        </li>
+                        <li>
+                            <i class="fas fa-map-marker-alt"></i>
+                            <div>TABA Foundation Headquarters, Pakistan</div>
+                        </li>
+                    </ul>
+                    
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Quick Links</h3>
+                    <ul class="footer-links">
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#projects">Projects</a></li>
+                        <li><a href="#about">About Us</a></li>
+                        <li><a href="#services">Our Services</a></li>
+                        <li><a href="#contact">Contact</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Our Partners</h3>
+                    <ul class="footer-links">
+                        <li><a href="#">Human Appeal International</a></li>
+                        <li><a href="#">Pakistan Armed Forces</a></li>
+                        <li><a href="#">Rescue 1122 Punjab</a></li>
+                        <li><a href="#">UN Agencies</a></li>
+                        <li><a href="#">Academic Institutions</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Current Campaigns</h3>
+                    <ul class="footer-links">
+                        <li><a href="#" data-project="cradle">The CRADLE 2024</a></li>
+                        <li><a href="#" data-project="drought">Drought Relief</a></li>
+                        <li><a href="#" data-project="syria">Syria Campaign</a></li>
+                        <li><a href="#" data-project="rohingya">Rohingya Campaign</a></li>
+                        <li><a href="#" data-project="idp">IDP Relief Efforts</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                <p>&copy; 2024 TABA Foundation. All Rights Reserved. | Disaster Management Cluster</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Project Modal -->
+    <div class="modal" id="projectModal">
+        <div class="modal-content">
+            <div class="modal-close" id="modalClose">
+                <i class="fas fa-times"></i>
+            </div>
+            
+            <div class="modal-header">
+                <img id="modalImage" src="" alt="Project Image">
+            </div>
+            
+            <div class="modal-body">
+                <h2 id="modalTitle"></h2>
+                <div id="modalContent">
+                    <!-- Content will be dynamically inserted here -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+    <script>
+        // Projects Data
+        const projects = [
+            {
+                id: 1,
+                title: "Floods 2013 - Rehabilitation",
+                category: "floods",
+                image: "https://images.unsplash.com/photo-1620641788421-7a1c342ea42e?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
+                date: "2013-2015",
+                location: "Multiple Districts, Pakistan",
+                description: "Comprehensive rehabilitation program following the devastating 2013 floods that affected one million people.",
+                details: `
+                    <p>Heavy monsoon rains which started at the beginning of August 2013 had triggered flash floods and caused widespread damage across many areas. The water levels were high, causing extensive damage to infrastructure and homes.</p>
+                    
+                    <h3>Impact and Damage</h3>
+                    <p>The floods affected approximately one million people and washed away roads and bridges. The water level was so high that it reached the first floor of some buildings, causing significant damage to property and infrastructure.</p>
+                    
+                    <p>The floodwaters also damaged crops and livestock, leading to food shortages and economic hardship for many families. The government declared a state of emergency in several districts, and relief efforts were launched to provide assistance to those affected.</p>
+                    
+                    <div class="modal-stats">
+                        <div class="modal-stat">
+                            <div class="modal-stat-number">1M+</div>
+                            <div class="modal-stat-label">People Affected</div>
+                        </div>
+                        <div class="modal-stat">
+                            <div class="modal-stat-number">150+</div>
+                            <div class="modal-stat-label">Villages Reached</div>
+                        </div>
+                        <div class="modal-stat">
+                            <div class="modal-stat-number">12</div>
+                            <div class="modal-stat-label">Districts Covered</div>
+                        </div>
+                        <div class="modal-stat">
+                            <div class="modal-stat-number">24</div>
+                            <div class="modal-stat-label">Months Duration</div>
+                        </div>
+                    </div>
+                    
+                    <h3>Our Response</h3>
+                    <p>TABA Foundation coordinated with Army, Navy, Rescue Services 1122 Punjab, academia and social organizations to provide organized relief efforts serving millions of affected people. Our response included:</p>
+                    
+                    <ul>
+                        <li>Emergency shelter and food distribution</li>
+                        <li>Medical camps and health services</li>
+                        <li>Restoration of water and sanitation facilities</li>
+                        <li>Rebuilding of damaged homes and infrastructure</li>
+                        <li>Agricultural support for farmers</li>
+                        <li>Psychological counseling for trauma survivors</li>
+                    </ul>
+                    
+                    <h3>Long-term Rehabilitation</h3>
+                    <p>The floodwaters caused long-term recovery challenges, with many households still rebuilding their lives and livelihoods. The government provided financial assistance and technical support to help them get back on their feet.</p>
+                    
+                    <p>The floodwaters also caused psychological trauma, with many survivors experiencing post-traumatic stress disorder (PTSD) and other mental health issues. We offered counseling and support services to help them cope with the aftermath of the disaster.</p>
+                `
+            },
+            {
+                id: 2,
+                title: "Earthquake Relief Operations",
+                category: "earthquake",
+                image: "https://images.unsplash.com/photo-1599059813005-11265ba4b4ce?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
+                date: "2019-2020",
+                location: "Northern Areas, Pakistan",
+                description: "Emergency response and rehabilitation for communities affected by major earthquakes.",
+                details: `
+                    <p>When devastating earthquakes struck the northern regions of Pakistan, TABA Foundation immediately mobilized resources to provide critical assistance to affected communities.</p>
+                    
+                    <h3>Immediate Response</h3>
+                    <p>Our teams worked alongside the Pakistan Army and local rescue services to:</p>
+                    
+                    <ul>
+                        <li>Search and rescue operations in collapsed structures</li>
+                        <li>Emergency medical treatment for the injured</li>
+                        <li>Temporary shelter distribution</li>
+                        <li>Food and clean water provision</li>
+                    </ul>
+                    
+                    <div class="modal-stats">
+                        <div class="modal-stat">
+                            <div class="modal-stat-number">50K+</div>
+                            <div class="modal-stat-label">People Assisted</div>
+                        </div>
+                        <div class="modal-stat">
+                            <div class="modal-stat-number">2K+</div>
+                            <div class="modal-stat-label">Shelters Provided</div>
+                        </div>
+                        <div class="modal-stat">
+                            <div class="modal-stat-number">15</div>
+                            <div class="modal-stat-label">Medical Camps</div>
+                        </div>
+                        <div class="modal-stat">
+                            <div class="modal-stat-number">8</div>
+                            <div class="modal-stat-label">Months Duration</div>
+                        </div>
+                    </div>
+                    
+                    <h3>Rehabilitation Phase</h3>
+                    <p>Following the emergency phase, we focused on long-term rehabilitation:</p>
+                    
+                    <ul>
+                        <li>Rebuilding of homes and community infrastructure</li>
+                        <li>Psychological support for trauma survivors</li>
+                        <li>Restoration of livelihoods through vocational training</li>
+                        <li>Earthquake-resistant construction training</li>
+                        <li>School reconstruction and educational support</li>
+                    </ul>
+                `
+            },
+            {
+                id: 3,
+                title: "Joint Relief with Armed Forces",
+                category: "relief",
+                image: "https://images.unsplash.com/photo-1618477247222-58e7f28c6b12?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
+                date: "Ongoing",
+                location: "Nationwide",
+                description: "Coordinated disaster response operations in partnership with Pakistan Armed Forces.",
+                details: `
+                    <p>TABA Foundation has established strong partnerships with the Pakistan Army and Navy to provide coordinated disaster response across the country.</p>
+                    
+                    <h3>Collaborative Framework</h3>
+                    <p>Our collaboration framework includes:</p>
+                    
+                    <ul>
+                        <li>Joint planning and coordination committees</li>
+                        <li>Shared logistics and resource pooling</li>
+                        <li>Integrated communication systems</li>
+                        <li>Coordinated deployment of personnel</li>
+                    </ul>
+                    
+                    <div class="modal-stats">
+                        <div class="modal-stat">
+                            <div class="modal-stat-number">25+</div>
+                            <div class="modal-stat-label">Joint Operations</div>
+                        </div>
+                        <div class="modal-stat">
+                            <div class="modal-stat-number">500K+</div>
+                            <div class="modal-stat-label">People Reached</div>
+                        </div>
+                        <div class="modal-stat">
+                            <div class="modal-stat-number">10</div>
+                            <div class="modal-stat-label">Years Partnership</div>
+                        </div>
+                    </div>
+                    
+                    <h3>Key Operations</h3>
+                    <p>Some of our major joint operations include:</p>
+                    
+                    <ul>
+                        <li>Flood relief operations in Sindh and Punjab</li>
+                        <li>Earthquake response in northern areas</li>
+                        <li>IDP (Internally Displaced Persons) support operations</li>
+                        <li>Winter relief in mountainous regions</li>
+                        <li>COVID-19 response and vaccination support</li>
+                    </ul>
+                `
+            },
+            {
+                id: 4,
+                title: "Syria Humanitarian Campaign",
+                category: "campaigns",
+                image: "https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
+                date: "2022-2023",
+                location: "Syria",
+                description: "International humanitarian assistance for conflict-affected communities in Syria.",
+                details: `
+                    <p>As part of our global humanitarian outreach, TABA Foundation launched a comprehensive campaign to support Syrian communities affected by prolonged conflict.</p>
+                    
+                    <h3>Campaign Objectives</h3>
+                    <p>Our Syria Campaign focused on:</p>
+                    
+                    <ul>
+                        <li>Emergency food and medical supplies</li>
+                        <li>Winterization support (heating, blankets, warm clothing)</li>
+                        <li>Psychological support for trauma survivors</li>
+                        <li>Educational support for displaced children</li>
+                        <li>Water and sanitation facilities</li>
+                    </ul>
+                    
+                    <div class="modal-stats">
+                        <div class="modal-stat">
+                            <div class="modal-stat-number">100K+</div>
+                            <div class="modal-stat-label">Syrians Assisted</div>
+                        </div>
+                        <div class="modal-stat">
+                            <div class="modal-stat-number">12K</div>
+                            <div class="modal-stat-label">Winter Kits Distributed</div>
+                        </div>
+                        <div class="modal-stat">
+                            <div class="modal-stat-number">5</div>
+                            <div class="modal-stat-label">Medical Facilities Supported</div>
+                        </div>
+                    </div>
+                    
+                    <h3>Impact and Reach</h3>
+                    <p>Through partnerships with local organizations and international agencies, we were able to deliver critical aid to some of the most vulnerable communities in Syria, including:</p>
+                    
+                    <ul>
+                        <li>Internally displaced persons camps</li>
+                        <li>Conflict-affected rural communities</li>
+                        <li>Urban areas with damaged infrastructure</li>
+                        <li>Border regions with limited access to services</li>
+                    </ul>
+                `
+            },
+            {
+                id: 5,
+                title: "Rohingya Refugee Support",
+                category: "campaigns",
+                image: "https://images.unsplash.com/photo-1520250497591-112f2f40a3f4?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
+                date: "2017-2023",
+                location: "Bangladesh/Myanmar Border",
+                description: "Humanitarian assistance for Rohingya refugees in Bangladesh camps.",
+                details: `
+                    <p>In response to the Rohingya refugee crisis, TABA Foundation launched a sustained campaign to provide life-saving assistance to refugees in Bangladesh camps.</p>
+                    
+                    <h3>Comprehensive Support</h3>
+                    <p>Our multi-faceted approach included:</p>
+                    
+                    <ul>
+                        <li>Shelter construction and improvement</li>
+                        <li>Food security and nutrition programs</li>
+                        <li>Water, sanitation and hygiene (WASH) facilities</li>
+                        <li>Healthcare services through mobile clinics</li>
+                        <li>Protection services for vulnerable groups</li>
+                        <li>Educational activities for children</li>
+                    </ul>
+                    
+                    <div class="modal-stats">
+                        <div class="modal-stat">
+                            <div class="modal-stat-number">75K+</div>
+                            <div class="modal-stat-label">Refugees Assisted</div>
+                        </div>
+                        <div class="modal-stat">
+                            <div class="modal-stat-number">3K+</div>
+                            <div class="modal-stat-label">Shelters Built/Improved</div>
+                        </div>
+                        <div class="modal-stat">
+                            <div class="modal-stat-number">8</div>
+                            <div class="modal-stat-label">WASH Facilities</div>
+                        </div>
+                        <div class="modal-stat">
+                            <div class="modal-stat-number">6</div>
+                            <div class="modal-stat-label">Years of Operation</div>
+                        </div>
+                    </div>
+                    
+                    <h3>Sustainability and Resilience</h3>
+                    <p>Beyond immediate relief, we focused on building resilience and self-reliance among refugee communities:</p>
+                    
+                    <ul>
+                        <li>Vocational training programs</li>
+                        <li>Community-based protection committees</li>
+                        <li>Environmental conservation initiatives in camps</li>
+                        <li>Psychosocial support services</li>
+                        <li>Disaster risk reduction training</li>
+                    </ul>
+                `
+            },
+            {
+                id: 6,
+                title: "Drought Relief Efforts",
+                category: "relief",
+                image: "https://images.unsplash.com/photo-1586773860418-dc22f8b874bc?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
+                date: "2021-2022",
+                location: "Thar Desert, Pakistan",
+                description: "Emergency response to severe drought conditions affecting Thar region.",
+                details: `
+                    <p>In response to prolonged drought conditions in the Thar Desert region, TABA Foundation implemented a comprehensive relief and resilience program.</p>
+                    
+                    <h3>Crisis Context</h3>
+                    <p>The Thar region experienced consecutive years of below-average rainfall, leading to:</p>
+                    
+                    <ul>
+                        <li>Severe water scarcity</li>
+                        <li>Livestock deaths and agricultural failure</li>
+                        <li>Food insecurity and malnutrition</li>
+                        <li>Displacement of communities</li>
+                    </ul>
+                    
+                    <div class="modal-stats">
+                        <div class="modal-stat">
+                            <div class="modal-stat-number">200K+</div>
+                            <div class="modal-stat-label">People Assisted</div>
+                        </div>
+                        <div class="modal-stat">
+                            <div class="modal-stat-number">50</div>
+                            <div class="modal-stat-label">Water Points Established</div>
+                        </div>
+                        <div class="modal-stat">
+                            <div class="modal-stat-number">15K</div>
+                            <div class="modal-stat-label">Food Packages Distributed</div>
+                        </div>
+                    </div>
+                    
+                    <h3>Our Response Strategy</h3>
+                    <p>Our multi-pronged approach addressed both immediate needs and long-term resilience:</p>
+                    
+                    <ul>
+                        <li>Emergency water trucking to drought-affected villages</li>
+                        <li>Distribution of food and nutritional supplements</li>
+                        <li>Livestock support and veterinary services</li>
+                        <li>Construction and rehabilitation of water harvesting structures</li>
+                        <li>Drought-resistant agriculture training</li>
+                        <li>Early warning systems for future drought periods</li>
+                    </ul>
+                `
+            },
+            {
+                id: 7,
+                title: "The CRADLE 2024",
+                category: "campaigns",
+                image: "https://images.unsplash.com/photo-1509099836639-18ba1795216d?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
+                date: "2024",
+                location: "Nationwide",
+                description: "Youth innovation and leadership development program across Pakistani universities.",
+                details: `
+                    <p>The CRADLE (Creating Resilient Agents for Development, Leadership and Empowerment) is TABA Foundation's flagship youth program for 2024, engaging university students across Pakistan in social innovation and community development.</p>
+                    
+                    <h3>Program Components</h3>
+                    <p>The CRADLE initiative includes:</p>
+                    
+                    <ul>
+                        <li>Social innovation labs at partner universities</li>
+                        <li>Leadership development workshops</li>
+                        <li>Community service projects</li>
+                        <li>Incubation support for social entrepreneurship</li>
+                        <li>National youth conferences and competitions</li>
+                        <li>Mentorship from industry and academic leaders</li>
+                    </ul>
+                    
+                    <div class="modal-stats">
+                        <div class="modal-stat">
+                            <div class="modal-stat-number">50+</div>
+                            <div class="modal-stat-label">Universities Engaged</div>
+                        </div>
+                        <div class="modal-stat">
+                            <div class="modal-stat-number">5K+</div>
+                            <div class="modal-stat-label">Youth Participants</div>
+                        </div>
+                        <div class="modal-stat">
+                            <div class="modal-stat-number">100+</div>
+                            <div class="modal-stat-label">Social Projects</div>
+                        </div>
+                    </div>
+                    
+                    <h3>Expected Outcomes</h3>
+                    <p>By the end of 2024, The CRADLE aims to:</p>
+                    
+                    <ul>
+                        <li>Develop a cadre of socially responsible youth leaders</li>
+                        <li>Generate innovative solutions to community challenges</li>
+                        <li>Strengthen university-community linkages</li>
+                        <li>Foster a culture of volunteerism and social entrepreneurship</li>
+                        <li>Create sustainable social impact through youth-led initiatives</li>
+                    </ul>
+                `
+            },
+            {
+                id: 8,
+                title: "IDP Relief Efforts",
+                category: "relief",
+                image: "https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
+                date: "Ongoing",
+                location: "Conflict-affected Areas",
+                description: "Support for Internally Displaced Persons affected by conflict and insecurity.",
+                details: `
+                    <p>TABA Foundation provides comprehensive assistance to Internally Displaced Persons (IDPs) who have been forced to flee their homes due to conflict, violence, or natural disasters.</p>
+                    
+                    <h3>Comprehensive Assistance</h3>
+                    <p>Our IDP support program includes:</p>
+                    
+                    <ul>
+                        <li>Emergency shelter in camps and host communities</li>
+                        <li>Food and non-food item distribution</li>
+                        <li>Water, sanitation and hygiene services</li>
+                        <li>Healthcare through mobile clinics</li>
+                        <li>Protection services for vulnerable groups</li>
+                        <li>Psychosocial support</li>
+                        <li>Education support for displaced children</li>
+                    </ul>
+                    
+                    <div class="modal-stats">
+                        <div class="modal-stat">
+                            <div class="modal-stat-number">300K+</div>
+                            <div class="modal-stat-label">IDPs Assisted</div>
+                        </div>
+                        <div class="modal-stat">
+                            <div class="modal-stat-number">25</div>
+                            <div class="modal-stat-label">Camps Supported</div>
+                        </div>
+                        <div class="modal-stat">
+                            <div class="modal-stat-number">10</div>
+                            <div class="modal-stat-label">Years of Operation</div>
+                        </div>
+                    </div>
+                    
+                    <h3>Durable Solutions</h3>
+                    <p>Beyond immediate relief, we work on durable solutions for IDPs:</p>
+                    
+                    <ul>
+                        <li>Voluntary return support with safety guarantees</li>
+                        <li>Local integration assistance in host communities</li>
+                        <li>Resettlement support in new locations</li>
+                        <li>Livelihood restoration and economic integration</li>
+                        <li>Legal assistance for documentation and rights</li>
+                    </ul>
+                `
+            }
+        ];
+
+        // DOM Elements
+        const projectsGrid = document.getElementById('projectsGrid');
+        const projectsFilter = document.getElementById('projectsFilter');
+        const filterButtons = document.querySelectorAll('.filter-btn');
+        const projectModal = document.getElementById('projectModal');
+        const modalClose = document.getElementById('modalClose');
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const navLinks = document.getElementById('navLinks');
+        const newsletterForm = document.getElementById('newsletterForm');
+
+        // Initialize projects grid
+        function renderProjects(filter = 'all') {
+            projectsGrid.innerHTML = '';
+            
+            const filteredProjects = filter === 'all' 
+                ? projects 
+                : projects.filter(project => project.category === filter);
+            
+            filteredProjects.forEach(project => {
+                const projectCard = document.createElement('div');
+                projectCard.className = 'project-card';
+                projectCard.dataset.id = project.id;
+                
+                projectCard.innerHTML = `
+                    <div class="project-img">
+                        <img src="${project.image}" alt="${project.title}">
+                    </div>
+                    <div class="project-content">
+                        <h3>${project.title}</h3>
+                        <p>${project.description}</p>
+                        <div class="project-meta">
+                            <span><i class="far fa-calendar"></i> ${project.date}</span>
+                            <span><i class="fas fa-map-marker-alt"></i> ${project.location}</span>
+                        </div>
+                        <a href="#" class="project-link" data-id="${project.id}">View Details <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                `;
+                
+                projectsGrid.appendChild(projectCard);
+            });
+            
+            // Add event listeners to project links
+            document.querySelectorAll('.project-link').forEach(link => {
+                link.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const projectId = parseInt(this.dataset.id);
+                    openProjectModal(projectId);
+                });
+            });
+        }
+
+        // Open project modal
+        function openProjectModal(projectId) {
+            const project = projects.find(p => p.id === projectId);
+            if (!project) return;
+            
+            document.getElementById('modalTitle').textContent = project.title;
+            document.getElementById('modalImage').src = project.image;
+            document.getElementById('modalImage').alt = project.title;
+            document.getElementById('modalContent').innerHTML = project.details;
+            
+            projectModal.style.display = 'block';
+            document.body.style.overflow = 'hidden';
+        }
+
+        // Close project modal
+        modalClose.addEventListener('click', function() {
+            projectModal.style.display = 'none';
+            document.body.style.overflow = 'auto';
+        });
+
+        // Close modal when clicking outside
+        projectModal.addEventListener('click', function(e) {
+            if (e.target === projectModal) {
+                projectModal.style.display = 'none';
+                document.body.style.overflow = 'auto';
+            }
+        });
+
+        // Filter projects
+        filterButtons.forEach(button => {
+            button.addEventListener('click', function() {
+                // Update active button
+                filterButtons.forEach(btn => btn.classList.remove('active'));
+                this.classList.add('active');
+                
+                // Filter projects
+                const filter = this.dataset.filter;
+                renderProjects(filter);
+            });
+        });
+
+        // Mobile menu toggle
+        mobileMenuBtn.addEventListener('click', function() {
+            navLinks.classList.toggle('active');
+            this.innerHTML = navLinks.classList.contains('active') 
+                ? '<i class="fas fa-times"></i>' 
+                : '<i class="fas fa-bars"></i>';
+        });
+
+        // Close mobile menu when clicking a link
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', function() {
+                navLinks.classList.remove('active');
+                mobileMenuBtn.innerHTML = '<i class="fas fa-bars"></i>';
+            });
+        });
+
+        // Newsletter form submission
+        newsletterForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            const email = this.querySelector('.newsletter-input').value;
+            
+            // In a real application, you would send this to a server
+            alert(`Thank you for subscribing with email: ${email}. You will receive updates on volunteer opportunities.`);
+            this.reset();
+        });
+
+        // Smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                if (targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+
+        // Initialize the page
+        document.addEventListener('DOMContentLoaded', function() {
+            // Render initial projects
+            renderProjects();
+            
+            // Add event listeners to footer project links
+            document.querySelectorAll('.footer-links a[data-project]').forEach(link => {
+                link.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const projectName = this.dataset.project;
+                    
+                    // Find and open the corresponding project
+                    let targetProject = null;
+                    
+                    switch(projectName) {
+                        case 'cradle':
+                            targetProject = projects.find(p => p.title.includes('CRADLE'));
+                            break;
+                        case 'drought':
+                            targetProject = projects.find(p => p.title.includes('Drought'));
+                            break;
+                        case 'syria':
+                            targetProject = projects.find(p => p.title.includes('Syria'));
+                            break;
+                        case 'rohingya':
+                            targetProject = projects.find(p => p.title.includes('Rohingya'));
+                            break;
+                        case 'idp':
+                            targetProject = projects.find(p => p.title.includes('IDP'));
+                            break;
+                    }
+                    
+                    if (targetProject) {
+                        openProjectModal(targetProject.id);
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>
